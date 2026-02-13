@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Anshi 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ffd6ec,#e0bbff,#ffc2f0);
+  background-size:300% 300%;
+  animation:bgMove 12s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.card{
+  width:90%;
+  max-width:400px;
+  padding:25px;
+  border-radius:25px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.15);
+  box-shadow:0 8px 32px rgba(255,105,180,0.3);
+  text-align:center;
+  color:white;
+  position:relative;
+}
+
+.heart{
+  position:absolute;
+  font-size:18px;
+  animation:fall 6s linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(110vh);opacity:0;}
+}
+
+.page{ display:none; }
+.page.active{ display:block; }
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+button{
+  padding:10px 22px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff9adf,#ff69b4);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,105,180,0.6);
+  transition:0.3s;
+}
+button:hover{ transform:scale(1.1); }
+
+#noBtn{ position:absolute; }
+
+input{
+  padding:8px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+}
+
+.gallery{
+  width:100%;
+  margin-top:15px;
+}
+.slide{ display:none; }
+.slide img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,182,193,0.7);
+  animation:zoom 6s ease-in-out infinite alternate;
+}
+@keyframes zoom{
+  from{transform:scale(1);}
+  to{transform:scale(1.08);}
+}
+
+.message{
+  font-size:14px;
+  line-height:1.6;
+  margin-top:15px;
+}
+
+.hug{
+  display:none;
+  margin-top:10px;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<50;i++){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(heart);
+}
+</script>
+
+<div class="card">
+
+<div id="page0" class="page active">
+  <h1>Enter Secret Code 💌</h1>
+  <p style="font-size:13px; opacity:0.85; margin-bottom:8px;">
+    Hint: The name I call you always 💗
+  </p>
+  <input type="password" id="pass">
+  <br>
+  <button onclick="checkPass()">Unlock 💖</button>
+</div>
+
+<div id="page1" class="page">
+  <h1>Hi Anshi 💗</h1>
+  <button onclick="nextPage(2)">Continue ✨</button>
+</div>
+
+<div id="page2" class="page">
+  <h1>Will you be my Valentine? 💞</h1>
+  <button onclick="nextPage(3)">Yes Forever 😘</button>
+  <button id="noBtn" onmouseover="moveNo()">No 🙈</button>
+</div>
+
+<div id="page3" class="page">
+  <h1>I love you Anshi 💕</h1>
+
+  <audio id="bgMusic" loop>
+    <source src="https://pagalall.com/wp-content/uploads/all/Tere%20Bina%20Zaeden%20(pagalall.com).mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="gallery">
+    <div class="slide"><img src="https://i.postimg.cc/wtbT6w6h/IMG-0081.jpg"></div>
+    <div class="slide"><img src="https://i.postimg.cc/v1SHQ0Q3/IMG-4684.jpg"></div>
+    <div class="slide"><img src="https://i.postimg.cc/nswcH3H3/IMG-5109.jpg"></div>
+    <div class="slide"><img src="https://i.postimg.cc/Ffns9T9g/IMG-8058.jpg"></div>
+  </div>
+
+  <div class="message">
+    I love you Anshika 💖  
+    Thank you for always being there for me.  
+    I promise to become the best version of myself for you.  
+
+    I will protect you, care for you,  
+    and love you endlessly.  
+
+    With you it's always…  
+
+    💕 GITCHE GITCHE GOO 💕  
+
+    I choose you. Today. Tomorrow. Always. ✨
+  </div>
+
+  <button onclick="showHug()">Click For Hug 🤗</button>
+  <div class="hug" id="hugText">🤗 The softest, tightest hug for you 💖</div>
+</div>
+
+</div>
+
+<script>
+function checkPass(){
+  if(document.getElementById("pass").value.toLowerCase()=="anshi"){
+    switchPage(1);
+  } else alert("Wrong code 😝");
+}
+
+function nextPage(num){ switchPage(num); }
+
+function switchPage(num){
+  let pages=document.getElementsByClassName("page");
+  for(let p of pages) p.classList.remove("active");
+  document.getElementById("page"+num).classList.add("active");
+  let music=document.getElementById("bgMusic");
+  if(music) music.play();
+}
+
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  btn.style.top=Math.random()*200+"px";
+  btn.style.left=Math.random()*200+"px";
+}
+
+function showHug(){
+  document.getElementById("hugText").style.display="block";
+}
+
+let slideIndex=0;
+showSlides();
+function showSlides(){
+  let slides=document.getElementsByClassName("slide");
+  for(let i=0;i<slides.length;i++) slides[i].style.display="none";
+  slideIndex++;
+  if(slideIndex>slides.length) slideIndex=1;
+  slides[slideIndex-1].style.display="block";
+  setTimeout(showSlides,4000);
+}
+</script>
+
+</body>
+</html>
